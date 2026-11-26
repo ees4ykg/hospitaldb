@@ -1,0 +1,1969 @@
+{
+  "modelName": "HospitalDB Model",
+  "collections": [
+    {
+      "collectionName": "Inventory",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "item_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Unique inventory item identifier",
+          "GUID": "58394500-a1b8-4d9f-b70d-8bd594ae2323",
+          "required": true,
+          "primaryKey": true,
+          "error": {},
+          "childRelationships": [
+            "2af3e547-c100-4434-ae65-4c0fc294ab88"
+          ]
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "64b1cf2b-fa01-4166-9a2d-0f941cc0112f",
+          "name": "type",
+          "required": true,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "item_name",
+          "isActivated": true,
+          "type": "string",
+          "description": "Name of medication or medical supply",
+          "GUID": "c2a9d5ef-1600-421d-badd-e2f2f1b42d04",
+          "required": true,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "category",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "Medication",
+            "Medical Equipment",
+            "Surgical Supplies",
+            "Laboratory Supplies"
+          ],
+          "description": "Type of inventory item",
+          "GUID": "6bbb6c87-e502-4c4e-a541-faf6fbebb0d9",
+          "required": true,
+          "error": {},
+          "hackoladeMeta": {}
+        },
+        {
+          "name": "unit_price",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "numeric",
+          "code": "",
+          "required": true,
+          "GUID": "573386c9-bb3b-40b4-a5a9-d55f532a541a",
+          "error": {}
+        },
+        {
+          "name": "stock_management",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "quantity_on_hand",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "Current stock quantity",
+              "GUID": "b1d99f32-4c1d-41fe-860a-82b8d59cc003",
+              "required": true,
+              "hackoladeMeta": {},
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "administration_method",
+              "isActivated": true,
+              "type": "string",
+              "description": "e.g., tablets, boxes, units",
+              "GUID": "d3e79c38-dcda-412d-a66d-362a8d2d5101",
+              "required": true,
+              "hackoladeMeta": {},
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "reorder_threshold",
+              "isActivated": true,
+              "type": "numeric",
+              "description": "Minimum quantity before reorder needed",
+              "GUID": "f3c58b95-7a3a-4419-a700-21a08ecf3169",
+              "required": true,
+              "hackoladeMeta": {},
+              "error": {}
+            },
+            {
+              "name": "batch_number",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "1b1c48f6-5fd4-4e60-8b79-18401257cfc9",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "GUID": "169a129b-f4dd-4255-98d6-0bda3f9eb1bc",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "49820cbb-c99c-4097-a5e2-f25e84a614ab",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "Appointments",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "appointment_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Unique appointment identifier",
+          "GUID": "a58544a3-66ff-4c11-bf47-9920217574e6",
+          "required": true,
+          "primaryKey": true,
+          "error": {},
+          "childRelationships": [
+            "f78c6bc5-808b-4d52-b230-e78706653102"
+          ]
+        },
+        {
+          "code": "",
+          "name": "type",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "General",
+            "Emergency",
+            "Follow-up",
+            "Specialist"
+          ],
+          "description": "Type of appointment",
+          "GUID": "759c485d-6b80-4eba-82c3-9dc1f4c3dc67",
+          "required": true,
+          "hackoladeMeta": {},
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "status",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "Scheduled",
+            "Waiting",
+            "In Progress",
+            "Completed",
+            "Cancelled",
+            "No-Show"
+          ],
+          "description": "Current status of appointment",
+          "GUID": "c493cffb-2d6f-4d4f-9589-7f76e2d26284",
+          "required": true,
+          "hackoladeMeta": {},
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "patient_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Reference to Patients collection",
+          "GUID": "c2514105-69b4-41aa-8793-035fc2c862be",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+          "foreignField": [
+            "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+            "81514ae2-b4aa-454b-af31-594c8c826c6f"
+          ],
+          "parentRelationship": "dfe4ae97-1f4f-480f-bfbf-d127acea4f94",
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "staff_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Reference to Staff collection",
+          "GUID": "7161d710-2041-460b-aeb8-750f5830feb9",
+          "required": true,
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+          "foreignField": [
+            "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+            "50b55e2f-9372-4594-a060-045bcd142478"
+          ],
+          "parentRelationship": "6c114331-905a-406f-a989-b153a80a7c88",
+          "error": {}
+        },
+        {
+          "name": "room_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "12545a03-29e8-4339-a687-dd152a2cfe2e",
+          "error": {}
+        },
+        {
+          "name": "triage_info",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "level",
+              "isActivated": true,
+              "type": "numeric",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "Emergency triage level (1=critical, 5=non-urgent). Only for Emergency type",
+              "GUID": "64c854d3-9a5e-42a1-9295-419683f92557",
+              "required": true,
+              "hackoladeMeta": {},
+              "error": {}
+            },
+            {
+              "name": "arrival_mode",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "c1ad0d56-d795-4ddd-98a5-8281806389f1",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "error": {},
+          "GUID": "5e5e626b-d265-4bd8-8b9f-74710a650067"
+        },
+        {
+          "name": "timestamps",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "scheduled",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {},
+              "required": true,
+              "GUID": "9ff6af6e-1d93-43e5-9ec7-ad725047da44"
+            },
+            {
+              "name": "arrival",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {},
+              "GUID": "b485914a-9c62-4b5d-b95f-211c34b9b936"
+            },
+            {
+              "name": "consultation_start",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "code": "",
+              "required": false,
+              "description": "When consultation began (for Emergency appointments)",
+              "GUID": "738021cc-257c-4a8c-8a18-dce90956277d",
+              "error": {}
+            },
+            {
+              "name": "checkout",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "date",
+              "primaryKey": false,
+              "error": {},
+              "GUID": "6acf7818-d6c2-4974-8b72-d78b39a61e71"
+            }
+          ],
+          "additionalProperties": false,
+          "GUID": "fa69cc13-da5b-4c12-b39a-7169926c8ac1",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "clinical_outcome",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "doctors_notes",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "7b6ad5a6-19ce-42fe-8170-bb65ab5b08c8",
+              "error": {}
+            },
+            {
+              "name": "diagnosis_codes",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "b23eea00-fe4e-49f8-b11a-d919aec6d7e7",
+                  "arrayItem": true,
+                  "displayName": "condition_code",
+                  "error": {}
+                }
+              ],
+              "additionalItems": true,
+              "error": {},
+              "required": false,
+              "GUID": "664fae6f-58ac-4700-8dc7-36925760ed2f"
+            },
+            {
+              "name": "symptoms",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "a2a42e9e-32ea-4d36-93ec-b96a6a3e5683",
+                  "arrayItem": true,
+                  "displayName": "symptom",
+                  "error": {}
+                }
+              ],
+              "additionalItems": true,
+              "code": "",
+              "required": false,
+              "GUID": "fda1c313-df7f-4e2f-a52b-78b1ddfb413f",
+              "error": {}
+            },
+            {
+              "name": "lab_results",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "c72d2c07-33c7-48d7-b029-76a05424f61e",
+                      "name": "LOINC",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "test_name",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "d2c984a6-dd20-411c-b07e-33891310d8fb",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "value",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "ec3224e6-a5fe-4cde-a90e-2ca1e1791e7d",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "unit",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "339bebf5-8873-46f5-95b5-a5c6bcbcb274",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "status",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "b942209a-b5ab-4725-b36c-582369c58de6",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "error": {},
+                  "GUID": "53081ffc-e2bc-4632-96b3-7609ccb8b747",
+                  "arrayItem": true,
+                  "displayName": "lab_result"
+                }
+              ],
+              "additionalItems": true,
+              "error": {},
+              "GUID": "fcc4e61d-f4cb-4e81-8d18-db3b95dc01db"
+            }
+          ],
+          "additionalProperties": false,
+          "code": "",
+          "required": false,
+          "GUID": "4aea9dec-c546-46c4-bd4f-5e38d1915982",
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "a23bddc6-1054-4792-ad09-ddc11166324f",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "Staff",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "staff_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Unique staff identifier",
+          "GUID": "50b55e2f-9372-4594-a060-045bcd142478",
+          "required": true,
+          "childRelationships": [
+            "6c114331-905a-406f-a989-b153a80a7c88",
+            "4ee3b161-f1c4-43bf-bddf-d497e426c7e9"
+          ],
+          "primaryKey": true,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "first_name",
+          "isActivated": true,
+          "type": "string",
+          "GUID": "749a829c-ca7a-429e-a6e1-ea51718b9d4d",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "last_name",
+          "isActivated": true,
+          "type": "string",
+          "GUID": "e232ce55-b8f9-46fa-95e0-8af3ccad297e",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "role",
+          "isActivated": true,
+          "type": "string",
+          "enum": [
+            "Doctor",
+            "Nurse",
+            "Administrator",
+            "Technician"
+          ],
+          "description": "Staff role in the hospital",
+          "GUID": "aba6368f-8e00-4c26-baa7-bd93d7cafa50",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "department",
+          "isActivated": true,
+          "type": "string",
+          "description": "e.g., Cardiology, Emergency, Neurology",
+          "GUID": "a9384b1a-d377-484f-bd9e-1d8d0df97ef0",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "specialisation",
+          "isActivated": true,
+          "type": "string",
+          "description": "Specific medical specialization (for doctors)",
+          "GUID": "24cac175-388b-4c8a-96f9-c4c79714928e",
+          "required": false,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "name": "roster",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "current_status",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "232d7d30-9152-4a34-a0ec-4b9d923e6745",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "contract_type",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "f117661b-946f-4d8b-83c1-6cb745b975f8",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "shifts",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "start_time",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "GUID": "6c818adc-4869-48b2-afbb-024779c8603a",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "end_time",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "date",
+                      "primaryKey": false,
+                      "GUID": "5998ea02-83e5-446d-b591-fad911c80a3d",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "shift_completed",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "boolean",
+                      "GUID": "968cbf3e-f983-4c72-aa2d-a52b8f30b1f3",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "error": {},
+                  "GUID": "54da3b51-efa3-491c-b6c5-eda84d83b769",
+                  "arrayItem": true,
+                  "displayName": "shift"
+                }
+              ],
+              "additionalItems": true,
+              "GUID": "ad71f485-06aa-4085-bd2d-197e0dff1128",
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "code": "",
+          "required": true,
+          "GUID": "633eee2b-03ec-4a4b-b037-e2e1e10594e4",
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "contact",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "pager",
+              "isActivated": true,
+              "type": "string",
+              "GUID": "70a6fc47-d0c6-4160-8bd4-59b3674194c7",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "staff_email",
+              "isActivated": true,
+              "type": "string",
+              "format": "email",
+              "GUID": "17d220aa-203a-4f1d-a063-4705504f8f7c",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": true,
+          "GUID": "ab4d0ec1-263f-4ee0-aaae-b33a2dd9a804",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "metrics",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "name": "patients_seen_mtd",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "numeric",
+              "error": {},
+              "required": true,
+              "GUID": "95442237-1edc-4a19-b352-656247a16330"
+            },
+            {
+              "name": "average_rating",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "abc8ee28-b530-42a8-818d-56302e0f3db9",
+              "error": {}
+            }
+          ],
+          "additionalProperties": false,
+          "GUID": "406a2030-bfb3-4e7f-9037-8796ab478605",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "37b0b656-caf1-4e01-a79c-41731155e270",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "Patients",
+      "type": "object",
+      "properties": [
+        {
+          "code": "",
+          "name": "patient_id",
+          "isActivated": true,
+          "type": "string",
+          "description": "Unique patient identifier (e.g., P-10025)",
+          "GUID": "81514ae2-b4aa-454b-af31-594c8c826c6f",
+          "required": true,
+          "childRelationships": [
+            "dfe4ae97-1f4f-480f-bfbf-d127acea4f94",
+            "04208293-58f9-4445-9b8b-3512fe8d1396"
+          ],
+          "primaryKey": true,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "demographics",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "first_name",
+              "isActivated": true,
+              "type": "string",
+              "GUID": "5c54fba6-ebc2-41b4-be3f-aeaff4fcdcaa",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "last_name",
+              "isActivated": true,
+              "type": "string",
+              "GUID": "f39c00b5-bb7b-4918-b440-2d86a7c1ba09",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "dob",
+              "isActivated": true,
+              "type": "string",
+              "format": "date",
+              "description": "Date of birth (YYYY-MM-DD)",
+              "GUID": "b7323e4b-2aa3-4a54-a99c-159bb7610794",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "gender",
+              "isActivated": true,
+              "type": "string",
+              "enum": [
+                "M",
+                "F",
+                "Other"
+              ],
+              "GUID": "30930600-482a-4e8a-b727-3a384c16a180",
+              "required": true,
+              "error": {}
+            },
+            {
+              "name": "ethnicity",
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "98c68f03-2ef1-45b9-8ffb-d44321bf06a5",
+              "error": {}
+            },
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "string",
+              "GUID": "7c17a3ca-a2cd-455a-8611-bfca6fa746ff",
+              "name": "religion",
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "contact",
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "phone",
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "29f8369c-e611-49ac-9631-f36b0d9209f6",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "code": "",
+                  "name": "email",
+                  "isActivated": true,
+                  "type": "string",
+                  "format": "email",
+                  "GUID": "04deb448-8b92-4722-909c-02d64468d6f8",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "84e29abd-9570-4a22-9856-e553d2cef03d",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "address",
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "code": "",
+                  "name": "street",
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "adea3b52-c449-4206-8341-6c547bf9aa40",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "city",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "8ddc4a10-b75b-45b5-a2d0-cffc298a4be9",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "code": "",
+                  "name": "postcode",
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "2f6f9974-b567-4a74-8a7c-37df2289f39a",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "code": "",
+                  "name": "district",
+                  "isActivated": true,
+                  "type": "string",
+                  "description": "Indexed for Heatmap Use Case",
+                  "GUID": "b8fb6b2e-c0fa-4d73-9119-4dff6c43a8e5",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": true,
+              "GUID": "abfa842c-157d-4e38-9ba8-7a3411d64649",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": true,
+          "GUID": "8c16c2b8-ab8f-4bcf-83fe-f1dbde56ce01",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "medical_profile",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "blood_type",
+              "isActivated": true,
+              "type": "string",
+              "enum": [
+                "A+",
+                "A-",
+                "B+",
+                "B-",
+                "AB+",
+                "AB-",
+                "O+",
+                "O-"
+              ],
+              "GUID": "a3cbe3cb-fb28-4cc0-9a1f-60b72fdad8d2",
+              "required": true,
+              "error": {
+                "enum": false,
+                "enums": [
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false,
+                  false
+                ]
+              }
+            },
+            {
+              "code": "",
+              "name": "conditions",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "document",
+                  "properties": [
+                    {
+                      "name": "condition_code",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "cf658180-4d0c-4c39-ba52-b3857f270db2",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "condition_name",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "string",
+                      "GUID": "edd0d662-317d-49d9-a3a0-4e6647a966a2",
+                      "required": true,
+                      "error": {}
+                    },
+                    {
+                      "name": "is_chronic",
+                      "hackoladeMeta": {},
+                      "isActivated": true,
+                      "type": "boolean",
+                      "GUID": "fa8c6df9-75f8-4744-8978-b0be72f52371",
+                      "required": true,
+                      "error": {}
+                    }
+                  ],
+                  "additionalProperties": false,
+                  "error": {},
+                  "GUID": "4fa81d7f-61a4-4d03-a879-c9a6a036dc1b",
+                  "arrayItem": true,
+                  "displayName": "condition"
+                }
+              ],
+              "additionalItems": true,
+              "description": "Array for fast filtering (e.g., Asthma, Type 2 Diabetes)",
+              "GUID": "cb06078e-fb43-464c-9d9e-e1efdfb3eb15",
+              "required": false,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "allergies",
+              "isActivated": true,
+              "type": "array",
+              "properties": [
+                {
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "5627fd93-b6a4-4271-ad30-78e58c9825a0",
+                  "arrayItem": true,
+                  "displayName": "allergy",
+                  "error": {}
+                }
+              ],
+              "additionalItems": true,
+              "GUID": "00535cbc-8b45-4b38-b26b-b9e1939e1016",
+              "error": {
+                "name": false,
+                "code": false
+              }
+            }
+          ],
+          "additionalProperties": true,
+          "GUID": "3a734ecb-eed2-400e-8d9b-7182ffbdf635",
+          "required": true,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "health_insurance",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "provider",
+              "isActivated": true,
+              "type": "string",
+              "GUID": "bd285d09-7a07-4e0a-9dae-87a3c5978461",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "policy_number",
+              "isActivated": true,
+              "type": "string",
+              "GUID": "2c800b86-90da-49bb-b135-3c2c0f0370c2",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "is_active",
+              "isActivated": true,
+              "type": "boolean",
+              "GUID": "4c021ec0-0602-4550-aa33-75556d3a8953",
+              "required": true,
+              "error": {}
+            }
+          ],
+          "additionalProperties": true,
+          "GUID": "c1841f3c-d0f5-47d4-b136-cb7f05cb2cab",
+          "required": false,
+          "error": {}
+        },
+        {
+          "code": "",
+          "name": "is_current_patient",
+          "isActivated": true,
+          "type": "boolean",
+          "description": "True if currently active patient, false for past patients (old records)",
+          "GUID": "adc5ad6a-294e-44e8-96f7-6b6c99406f5a",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "number_of_visits",
+          "isActivated": true,
+          "type": "numeric",
+          "minimum": 0,
+          "description": "Total count of patient visits/appointments",
+          "GUID": "0e5582e8-a477-4903-8408-f827757b5c7a",
+          "required": true,
+          "error": {
+            "name": false,
+            "code": false
+          }
+        },
+        {
+          "code": "",
+          "name": "meta_data",
+          "isActivated": true,
+          "type": "document",
+          "properties": [
+            {
+              "code": "",
+              "name": "registration_date",
+              "isActivated": true,
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ)",
+              "GUID": "cea23c06-723f-499a-9d4a-577003e42d99",
+              "required": true,
+              "error": {}
+            },
+            {
+              "code": "",
+              "name": "last_visit_date",
+              "isActivated": true,
+              "type": "string",
+              "format": "date-time",
+              "description": "ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ)",
+              "GUID": "97237b79-24c4-44d3-acc6-7316a2c34fdb",
+              "required": false,
+              "error": {}
+            }
+          ],
+          "additionalProperties": true,
+          "GUID": "af4d3b76-09b9-4b16-927b-9e344b134b3f",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "GUID": "de4fd180-8d36-42f3-aba7-9d0d540e476f",
+        "properties": []
+      },
+      "isActivated": true,
+      "additionalProperties": true,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+      "code": "Patients2",
+      "$schema": "http://json-schema.org/draft-04/schema#",
+      "bucketId": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    },
+    {
+      "collectionName": "Prescriptions",
+      "type": "object",
+      "properties": [
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "5f30c707-8586-4817-a52d-9edbad040af1",
+          "name": "prescription_id",
+          "primaryKey": true,
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "patient_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "debccbed-07a4-4fff-8195-711f675cb942",
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+          "foreignField": [
+            "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+            "81514ae2-b4aa-454b-af31-594c8c826c6f"
+          ],
+          "parentRelationship": "04208293-58f9-4445-9b8b-3512fe8d1396",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "appointment_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "3f103144-c7ab-45dd-9331-49cbf0e02c99",
+          "error": {},
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+          "foreignField": [
+            "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+            "a58544a3-66ff-4c11-bf47-9920217574e6"
+          ],
+          "parentRelationship": "f78c6bc5-808b-4d52-b230-e78706653102"
+        },
+        {
+          "name": "doctor_id",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "9c8bc447-97b8-473a-a36e-316c2bab0a38",
+          "relationshipType": "Foreign Key",
+          "foreignCollection": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+          "foreignField": [
+            "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+            "50b55e2f-9372-4594-a060-045bcd142478"
+          ],
+          "parentRelationship": "4ee3b161-f1c4-43bf-bddf-d497e426c7e9",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "prescription_expiry",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "dfc86e0c-82ca-4c94-8eeb-cbb23fa9ff26",
+          "required": true,
+          "error": {}
+        },
+        {
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "9d01d307-3df2-4b0d-bd76-9114c785c987",
+          "name": "order_date",
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "prescription_type",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "string",
+          "GUID": "bd85de80-f17b-4236-97bf-b50d7258592d",
+          "primaryKey": false,
+          "required": true,
+          "error": {}
+        },
+        {
+          "name": "prescription_items",
+          "hackoladeMeta": {},
+          "isActivated": true,
+          "type": "array",
+          "properties": [
+            {
+              "hackoladeMeta": {},
+              "isActivated": true,
+              "type": "document",
+              "properties": [
+                {
+                  "name": "item_id",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "b602f727-f283-4861-b648-1e6e4e197747",
+                  "parentRelationship": "2af3e547-c100-4434-ae65-4c0fc294ab88",
+                  "foreignCollection": "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+                  "foreignField": [
+                    "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+                    "58394500-a1b8-4d9f-b70d-8bd594ae2323"
+                  ],
+                  "relationshipType": "Foreign Key",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "item_name",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "45c4d788-eff4-4744-b959-734b0b969c6e",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "dosage",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "6b1f7993-45e6-4176-a677-f817ae55616c",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "frequency",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "string",
+                  "GUID": "01982923-d872-499f-a816-8a70344382a6",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "number_of_days",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "numeric",
+                  "primaryKey": false,
+                  "GUID": "370c298c-72c0-4365-b76f-71cf30fff349",
+                  "required": true,
+                  "error": {}
+                },
+                {
+                  "name": "item_expiry_date",
+                  "hackoladeMeta": {},
+                  "isActivated": true,
+                  "type": "date",
+                  "primaryKey": false,
+                  "GUID": "da3b6fda-fac2-452a-ac04-a330d7247a58",
+                  "required": true,
+                  "error": {}
+                }
+              ],
+              "additionalProperties": false,
+              "GUID": "cb001041-9d97-4ee4-af56-3f03a269737e",
+              "arrayItem": true,
+              "displayName": "prescription_item",
+              "error": {}
+            }
+          ],
+          "additionalItems": true,
+          "GUID": "8070b23b-38dd-438d-b909-28c0ef4a6240",
+          "required": true,
+          "error": {}
+        }
+      ],
+      "definitions": {
+        "type": "definitions",
+        "properties": [],
+        "GUID": "530ea6bc-2907-40c1-8470-de80fe13e023"
+      },
+      "isActivated": true,
+      "additionalProperties": false,
+      "validationLevel": "Off",
+      "validationAction": "Warn",
+      "storageEngineName": "WiredTiger",
+      "sharding": {
+        "unique": true,
+        "collation": "null"
+      },
+      "GUID": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+      "bucketId": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "buckets": [
+    {
+      "name": "HospitalDB",
+      "type": "bucket",
+      "collectionIds": [
+        "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+        "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+        "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+        "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+        "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e"
+      ],
+      "backgroundColor": {
+        "r": 129,
+        "g": 212,
+        "b": 250,
+        "a": 1
+      },
+      "show": true,
+      "isActivated": true,
+      "GUID": "d31cc36d-9605-4825-afec-f74b149efb6b",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      }
+    }
+  ],
+  "views": [],
+  "relationships": [
+    {
+      "name": "Patient_has",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+          "81514ae2-b4aa-454b-af31-594c8c826c6f"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+          "c2514105-69b4-41aa-8793-035fc2c862be"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "dfe4ae97-1f4f-480f-bfbf-d127acea4f94",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+      "childCollection": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+      "hackoladeStyles": {
+        "GUID": "73efa98d-3864-49d3-867a-d13833cd46b7",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18349.334491323767,
+            "y": 2813.648596241266
+          },
+          {
+            "x": 18142.641696481165,
+            "y": 2813.648596241266
+          },
+          {
+            "x": 18142.641696481165,
+            "y": 2653.581512433893
+          },
+          {
+            "x": 17935.94890163856,
+            "y": 2653.581512433893
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "Staff_has",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+          "50b55e2f-9372-4594-a060-045bcd142478"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+          "7161d710-2041-460b-aeb8-750f5830feb9"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "6c114331-905a-406f-a989-b153a80a7c88",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+      "childCollection": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+      "hackoladeStyles": {
+        "GUID": "288a9f2d-6378-4ed5-af60-de3c232b951c",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18645.334491323767,
+            "y": 2813.648596241266
+          },
+          {
+            "x": 18716.601157990557,
+            "y": 2813.648596241266
+          },
+          {
+            "x": 18716.601157990557,
+            "y": 3312.7819295745976
+          },
+          {
+            "x": 18691.601157990557,
+            "y": 3312.7819295745976
+          }
+        ],
+        "sides": [
+          "right",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "doctor_makes",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+          "50b55e2f-9372-4594-a060-045bcd142478"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+          "9c8bc447-97b8-473a-a36e-316c2bab0a38"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "parentCollection": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+      "childCollection": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+      "GUID": "4ee3b161-f1c4-43bf-bddf-d497e426c7e9",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "cd1ee655-796e-47d3-9399-7bb22e5ad0ce",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18318.548901638464,
+            "y": 3229.12637401904
+          },
+          {
+            "x": 18351.07502981451,
+            "y": 3229.12637401904
+          },
+          {
+            "x": 18351.07502981451,
+            "y": 3312.7819295745976
+          },
+          {
+            "x": 18383.601157990557,
+            "y": 3312.7819295745976
+          }
+        ],
+        "sides": [
+          "right",
+          "left"
+        ]
+      }
+    },
+    {
+      "name": "prescription_from_inventory",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+          "58394500-a1b8-4d9f-b70d-8bd594ae2323"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+          "8070b23b-38dd-438d-b909-28c0ef4a6240",
+          "cb001041-9d97-4ee4-af56-3f03a269737e",
+          "b602f727-f283-4861-b648-1e6e4e197747"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "2af3e547-c100-4434-ae65-4c0fc294ab88",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+      "childCollection": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+      "hackoladeStyles": {
+        "GUID": "82ad956a-d767-45eb-817c-912553fd8910",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18000.21556830513,
+            "y": 3345.8374851301514
+          },
+          {
+            "x": 17971.40836314779,
+            "y": 3345.8374851301514
+          },
+          {
+            "x": 17971.40836314779,
+            "y": 3258.7819295745985
+          },
+          {
+            "x": 17942.60115799045,
+            "y": 3258.7819295745985
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "patient_has_prescriptions",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+          "81514ae2-b4aa-454b-af31-594c8c826c6f"
+        ]
+      ],
+      "parentCardinality": "1",
+      "childField": [
+        [
+          "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+          "debccbed-07a4-4fff-8195-711f675cb942"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..n",
+      "GUID": "04208293-58f9-4445-9b8b-3512fe8d1396",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "parentCollection": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+      "childCollection": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+      "hackoladeStyles": {
+        "GUID": "6ce283e9-2325-4a62-a9db-9621154f0478",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18000.21556830513,
+            "y": 3229.12637401904
+          },
+          {
+            "x": 17968.082234971844,
+            "y": 3229.12637401904
+          },
+          {
+            "x": 17968.082234971844,
+            "y": 2868.581512433893
+          },
+          {
+            "x": 17935.94890163856,
+            "y": 2868.581512433893
+          }
+        ],
+        "sides": [
+          "left",
+          "right"
+        ]
+      }
+    },
+    {
+      "name": "appointment_gives_prescription",
+      "relationshipType": "Foreign Key",
+      "parentField": [
+        [
+          "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+          "a58544a3-66ff-4c11-bf47-9920217574e6"
+        ]
+      ],
+      "parentCardinality": "0..1",
+      "childField": [
+        [
+          "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+          "3f103144-c7ab-45dd-9331-49cbf0e02c99"
+        ]
+      ],
+      "isActivated": true,
+      "childCardinality": "0..1",
+      "parentCollection": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+      "childCollection": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+      "GUID": "f78c6bc5-808b-4d52-b230-e78706653102",
+      "hackoladeMeta": {
+        "validationErrors": {}
+      },
+      "hackoladeStyles": {
+        "GUID": "61f23f39-6808-48be-bebc-4ebd3b894f1a",
+        "autoPositioning": true,
+        "type": "Orthogonal",
+        "thickness": 2,
+        "color": "#79c4ff",
+        "dataType": "",
+        "shape": [
+          {
+            "x": 18318.548901638464,
+            "y": 3345.8374851301514
+          },
+          {
+            "x": 18497.334491323767,
+            "y": 3345.8374851301514
+          },
+          {
+            "x": 18497.334491323767,
+            "y": 3073.148596241266
+          }
+        ],
+        "sides": [
+          "right",
+          "bottom"
+        ]
+      }
+    }
+  ],
+  "users": [],
+  "diagramViews": [],
+  "idToNameHashTable": {
+    "d31cc36d-9605-4825-afec-f74b149efb6b": "HospitalDB",
+    "58394500-a1b8-4d9f-b70d-8bd594ae2323": "item_id",
+    "c2a9d5ef-1600-421d-badd-e2f2f1b42d04": "item_name",
+    "c8ba301d-ae19-4861-8745-29971dc2b6a8": "Inventory",
+    "a58544a3-66ff-4c11-bf47-9920217574e6": "appointment_id",
+    "c2514105-69b4-41aa-8793-035fc2c862be": "patient_id",
+    "7161d710-2041-460b-aeb8-750f5830feb9": "staff_id",
+    "4aea9dec-c546-46c4-bd4f-5e38d1915982": "clinical_outcome",
+    "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c": "Appointments",
+    "50b55e2f-9372-4594-a060-045bcd142478": "staff_id",
+    "749a829c-ca7a-429e-a6e1-ea51718b9d4d": "first_name",
+    "e232ce55-b8f9-46fa-95e0-8af3ccad297e": "last_name",
+    "aba6368f-8e00-4c26-baa7-bd93d7cafa50": "role",
+    "a9384b1a-d377-484f-bd9e-1d8d0df97ef0": "department",
+    "24cac175-388b-4c8a-96f9-c4c79714928e": "specialisation",
+    "ab4d0ec1-263f-4ee0-aaae-b33a2dd9a804": "contact",
+    "70a6fc47-d0c6-4160-8bd4-59b3674194c7": "pager",
+    "17d220aa-203a-4f1d-a063-4705504f8f7c": "staff_email",
+    "33b26dc8-a307-4436-9f04-acba5e00b5eb": "Staff",
+    "64b1cf2b-fa01-4166-9a2d-0f941cc0112f": "type",
+    "169a129b-f4dd-4255-98d6-0bda3f9eb1bc": "stock_management",
+    "b1d99f32-4c1d-41fe-860a-82b8d59cc003": "quantity_on_hand",
+    "d3e79c38-dcda-412d-a66d-362a8d2d5101": "administration_method",
+    "f3c58b95-7a3a-4419-a700-21a08ecf3169": "reorder_threshold",
+    "1b1c48f6-5fd4-4e60-8b79-18401257cfc9": "batch_number",
+    "95834f86-ba67-4ce1-bd56-e31727ddf2df": "unit_price",
+    "20c1d5db-10ab-40a9-bb03-40af550a9586": "currency",
+    "759c485d-6b80-4eba-82c3-9dc1f4c3dc67": "type",
+    "c493cffb-2d6f-4d4f-9589-7f76e2d26284": "status",
+    "12545a03-29e8-4339-a687-dd152a2cfe2e": "room_id",
+    "5e5e626b-d265-4bd8-8b9f-74710a650067": "triage_info",
+    "64c854d3-9a5e-42a1-9295-419683f92557": "level",
+    "c1ad0d56-d795-4ddd-98a5-8281806389f1": "arrival_mode",
+    "fa69cc13-da5b-4c12-b39a-7169926c8ac1": "timestamps",
+    "9ff6af6e-1d93-43e5-9ec7-ad725047da44": "scheduled",
+    "b485914a-9c62-4b5d-b95f-211c34b9b936": "arrival",
+    "738021cc-257c-4a8c-8a18-dce90956277d": "consultation_start",
+    "6acf7818-d6c2-4974-8b72-d78b39a61e71": "checkout",
+    "fda1c313-df7f-4e2f-a52b-78b1ddfb413f": "symptoms",
+    "406a2030-bfb3-4e7f-9037-8796ab478605": "metrics",
+    "633eee2b-03ec-4a4b-b037-e2e1e10594e4": "roster",
+    "95442237-1edc-4a19-b352-656247a16330": "patients_seen_mtd",
+    "abc8ee28-b530-42a8-818d-56302e0f3db9": "average_rating",
+    "81514ae2-b4aa-454b-af31-594c8c826c6f": "patient_id",
+    "8c16c2b8-ab8f-4bcf-83fe-f1dbde56ce01": "demographics",
+    "5c54fba6-ebc2-41b4-be3f-aeaff4fcdcaa": "first_name",
+    "f39c00b5-bb7b-4918-b440-2d86a7c1ba09": "last_name",
+    "b7323e4b-2aa3-4a54-a99c-159bb7610794": "dob",
+    "30930600-482a-4e8a-b727-3a384c16a180": "gender",
+    "84e29abd-9570-4a22-9856-e553d2cef03d": "contact",
+    "29f8369c-e611-49ac-9631-f36b0d9209f6": "phone",
+    "04deb448-8b92-4722-909c-02d64468d6f8": "email",
+    "abfa842c-157d-4e38-9ba8-7a3411d64649": "address",
+    "adea3b52-c449-4206-8341-6c547bf9aa40": "street",
+    "2f6f9974-b567-4a74-8a7c-37df2289f39a": "postcode",
+    "b8fb6b2e-c0fa-4d73-9119-4dff6c43a8e5": "district",
+    "3a734ecb-eed2-400e-8d9b-7182ffbdf635": "medical_profile",
+    "a3cbe3cb-fb28-4cc0-9a1f-60b72fdad8d2": "blood_type",
+    "cb06078e-fb43-464c-9d9e-e1efdfb3eb15": "conditions",
+    "00535cbc-8b45-4b38-b26b-b9e1939e1016": "allergies",
+    "c1841f3c-d0f5-47d4-b136-cb7f05cb2cab": "health_insurance",
+    "bd285d09-7a07-4e0a-9dae-87a3c5978461": "provider",
+    "2c800b86-90da-49bb-b135-3c2c0f0370c2": "policy_number",
+    "4c021ec0-0602-4550-aa33-75556d3a8953": "is_active",
+    "adc5ad6a-294e-44e8-96f7-6b6c99406f5a": "is_current_patient",
+    "0e5582e8-a477-4903-8408-f827757b5c7a": "number_of_visits",
+    "edeb5d8f-e48f-489c-80fe-30e766b5394d": "medication_name",
+    "1039fa90-1175-4223-a3b2-33fbc120c0b9": "dosage",
+    "341ad90c-9285-4701-8b82-80443422ab2f": "frequency",
+    "707496aa-5b30-44e4-b1d1-97fe66de797e": "prescribed_date",
+    "09048cbe-21c9-46d4-ade8-26c28f8ce7dc": "prescribing_doctor_id",
+    "9bc46f73-4270-4bf7-a012-199545af6364": "refills_remaining",
+    "72b93e0f-0ebb-4429-8b1a-5b922a7d2f90": "active",
+    "af4d3b76-09b9-4b16-927b-9e344b134b3f": "meta_data",
+    "cea23c06-723f-499a-9d4a-577003e42d99": "registration_date",
+    "97237b79-24c4-44d3-acc6-7316a2c34fdb": "last_visit_date",
+    "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb": "Patients",
+    "429ab9c3-54d4-478b-9abd-77ef55f19e17": "New Field",
+    "dfe4ae97-1f4f-480f-bfbf-d127acea4f94": "Patient_has",
+    "6c114331-905a-406f-a989-b153a80a7c88": "Staff_has",
+    "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e": "Prescriptions",
+    "5f30c707-8586-4817-a52d-9edbad040af1": "prescription_id",
+    "debccbed-07a4-4fff-8195-711f675cb942": "patient_id",
+    "3f103144-c7ab-45dd-9331-49cbf0e02c99": "appointment_id",
+    "dfc86e0c-82ca-4c94-8eeb-cbb23fa9ff26": "prescription_expiry",
+    "9d01d307-3df2-4b0d-bd76-9114c785c987": "order_date",
+    "bd85de80-f17b-4236-97bf-b50d7258592d": "prescription_type",
+    "8070b23b-38dd-438d-b909-28c0ef4a6240": "prescription_items",
+    "4ee3b161-f1c4-43bf-bddf-d497e426c7e9": "doctor_makes",
+    "2af3e547-c100-4434-ae65-4c0fc294ab88": "prescription_from_inventory",
+    "b602f727-f283-4861-b648-1e6e4e197747": "item_id",
+    "45c4d788-eff4-4744-b959-734b0b969c6e": "item_name",
+    "6b1f7993-45e6-4176-a677-f817ae55616c": "dosage",
+    "01982923-d872-499f-a816-8a70344382a6": "frequency",
+    "370c298c-72c0-4365-b76f-71cf30fff349": "number_of_days",
+    "fa032d69-8f35-4916-98f3-bcb25a7e1b1e": "start",
+    "81cd55af-98a8-4c83-bd41-5918e6cf11ad": "end",
+    "6c818adc-4869-48b2-afbb-024779c8603a": "start_time",
+    "5998ea02-83e5-446d-b591-fad911c80a3d": "end_time",
+    "04208293-58f9-4445-9b8b-3512fe8d1396": "patient_has_prescriptions",
+    "98c68f03-2ef1-45b9-8ffb-d44321bf06a5": "ethnicity",
+    "7c17a3ca-a2cd-455a-8611-bfca6fa746ff": "religion",
+    "664fae6f-58ac-4700-8dc7-36925760ed2f": "diagnosis_codes",
+    "7b6ad5a6-19ce-42fe-8170-bb65ab5b08c8": "doctors_notes",
+    "9c8bc447-97b8-473a-a36e-316c2bab0a38": "doctor_id",
+    "cf658180-4d0c-4c39-ba52-b3857f270db2": "condition_code",
+    "edd0d662-317d-49d9-a3a0-4e6647a966a2": "condition_name",
+    "fa8c6df9-75f8-4744-8978-b0be72f52371": "is_chronic",
+    "fcc4e61d-f4cb-4e81-8d18-db3b95dc01db": "lab_results",
+    "c72d2c07-33c7-48d7-b029-76a05424f61e": "LOINC",
+    "d2c984a6-dd20-411c-b07e-33891310d8fb": "test_name",
+    "ec3224e6-a5fe-4cde-a90e-2ca1e1791e7d": "value",
+    "339bebf5-8873-46f5-95b5-a5c6bcbcb274": "unit",
+    "b942209a-b5ab-4725-b36c-582369c58de6": "status",
+    "8ddc4a10-b75b-45b5-a2d0-cffc298a4be9": "city",
+    "da3b6fda-fac2-452a-ac04-a330d7247a58": "item_expiry_date",
+    "f78c6bc5-808b-4d52-b230-e78706653102": "appointment_gives_prescription",
+    "968cbf3e-f983-4c72-aa2d-a52b8f30b1f3": "shift_completed",
+    "ad71f485-06aa-4085-bd2d-197e0dff1128": "shifts",
+    "573386c9-bb3b-40b4-a5a9-d55f532a541a": "unit_price",
+    "6bbb6c87-e502-4c4e-a541-faf6fbebb0d9": "category"
+  },
+  "definitions": {
+    "type": "definitions",
+    "properties": [],
+    "GUID": "aac5844a-f57d-449b-a60c-443eb24c67eb"
+  },
+  "polyglotDefinitions": {
+    "type": "polyglotDefinitions",
+    "properties": [],
+    "GUID": "85c86990-191b-491d-8f10-58831e13b33c"
+  },
+  "externalDefinitions": {
+    "type": "externalDefinitions",
+    "properties": [],
+    "GUID": "57100519-6726-4cb8-8faa-1737da097ca5"
+  },
+  "sources": [],
+  "decorativeSymbols": [],
+  "dbVersion": "v7.x",
+  "dbVendor": "MongoDB",
+  "appTarget": "MONGODB",
+  "creationTS": "2025-12-30T18:49:36.961Z",
+  "GUID": "7e7c21cb-c11d-4f0c-a233-41d95c86308c",
+  "isLineageEnabled": false,
+  "lastModifTS": "2026-01-05T13:00:43.199Z",
+  "persistenceSchemaVersion": "8",
+  "isCreatedByPlugin": true,
+  "pluginInformation": {
+    "pluginEngineVersion": "1.0.0"
+  },
+  "applicationInformation": {
+    "version": "8.8.2"
+  },
+  "hackoladeMeta": {
+    "validationErrors": {}
+  },
+  "settings": {
+    "centralPane": {
+      "dbLevel": {
+        "erd": [
+          {
+            "GUID": "c8ba301d-ae19-4861-8745-29971dc2b6a8",
+            "x": 17637.60115799045,
+            "y": 3152.2819295745985,
+            "width": 305,
+            "height": 213,
+            "color": {}
+          },
+          {
+            "GUID": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c",
+            "x": 18349.334491323767,
+            "y": 2554.148596241266,
+            "width": 296,
+            "height": 519,
+            "color": {}
+          },
+          {
+            "GUID": "33b26dc8-a307-4436-9f04-acba5e00b5eb",
+            "x": 18383.601157990557,
+            "y": 3116.2819295745976,
+            "width": 308,
+            "height": 393,
+            "color": {}
+          },
+          {
+            "GUID": "10a8f4f3-baa2-4620-a72b-bec5b4e08fdb",
+            "x": 17603.94890163856,
+            "y": 2438.581512433893,
+            "width": 332,
+            "height": 645,
+            "color": {}
+          },
+          {
+            "GUID": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e",
+            "x": 18000.21556830513,
+            "y": 3112.415262907929,
+            "width": 318.33333333333263,
+            "height": 350.1333333333337,
+            "color": {}
+          }
+        ],
+        "erdDefinitions": {
+          "erd": [],
+          "rootPath": [],
+          "entities": [],
+          "decorativeSymbols": []
+        },
+        "buckets": [
+          {
+            "x": 17539.94890163856,
+            "y": 2374.581512433893,
+            "GUID": "d31cc36d-9605-4825-afec-f74b149efb6b"
+          }
+        ],
+        "collapsedNodes": [],
+        "activeRelationship": "",
+        "activeRelationshipFields": {
+          "childField": [],
+          "parentField": []
+        },
+        "selectedCollections": [],
+        "displayColorPicker": false,
+        "graphView": {
+          "erd": [],
+          "buckets": [],
+          "decorativeSymbols": [],
+          "forceLayout": true,
+          "defaultLinkLength": 300
+        },
+        "diagramViews": [],
+        "decorativeSymbols": [],
+        "nestedCollectionsLayout": "horizontal",
+        "options": [
+          {
+            "autoWidth": true,
+            "autoHeight": true,
+            "GUID": "5ca2bb3b-0bda-48d9-be24-08ebcd7eb43c"
+          },
+          {
+            "autoWidth": true,
+            "autoHeight": true,
+            "GUID": "c8ba301d-ae19-4861-8745-29971dc2b6a8"
+          },
+          {
+            "autoWidth": false,
+            "autoHeight": false,
+            "GUID": "8b2c13b0-b76b-42ab-b9eb-3fb8366ef77e"
+          }
+        ],
+        "relationshipUpdateDisabled": false
+      },
+      "collectionLevel": {},
+      "changed": false
+    },
+    "dtDiagram": {
+      "collapsedNodes": [],
+      "shouldDistributeCollections": false
+    }
+  }
+}

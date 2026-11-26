@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{parskip}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\field}[1]{\texttt{#1}}
+
+\title{\textbf{HospitalDB}\\[4pt]
+\large A MongoDB Database for Patient Records, Appointments and Clinical Test Results}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+\setcounter{page}{1}
+
+\section{Topic and Database Technology}
+
+We chose to create a database system for managing patient medical records, appointments, and clinical test results.
+
+The system uses a NoSQL database (MongoDB) to handle the varied nature of medical data. MongoDB is better suited here since medical data is highly inconsistent. Patient records are naturally hierarchical: a patient has a history, which contains visits, which contain prescriptions, and so on. Retrieving a whole patient profile in SQL requires complex JOINs; in MongoDB, it is often just one or two efficient queries. For example, a general consultation stores basic symptoms and prescriptions, while specialised appointments include additional data such as MRI scans for neurology, blood test results for internal medicine, or X-ray images for orthopaedics.
+
+The system serves doctors accessing patient histories, nurses updating treatment records, administrators scheduling appointments, and potentially patients viewing their own medical information. Doctors could decide whether patients can see all or some of their information, and how long afterwards it is made available. Core functions include patient record management, appointment scheduling with doctor availability, test result storage and retrieval, prescription tracking, and emergency patient prioritisation. The use cases we implemented are a few examples of what could be done with the system.
+
+\section{Database Modelling}
+
+Before choosing how to host and create our database, we researched how hospitals store data, so that we knew what was essential to the database and what was less important. To ensure our database reflected real-world clinical settings, we looked at open-source electronic record systems, specifically OpenMRS and OpenEMR. We realised that traditional relational databases require complex entities and values to model the heterogeneity of hospital data, and we observed that most of these systems avoid flat tables.
+
+We therefore decided to use MongoDB, as a NoSQL database is well suited to the messy and inconsistent data found in health records. We used Hackolade to model our schema, as it supports MongoDB and allowed us to visualise embedded documents and understand the relationships between collections (Figure~\ref{fig:schema}). In the diagram, \textit{pk} stands for primary key, \textit{fk} for foreign key (the child key in a relationship) and \textit{dk} for directory key (the parent key in a relationship).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figures/schema.png}
+  \caption{HospitalDB schema modelled in Hackolade.}
+  \label{fig:schema}
+\end{figure}
+
+\subsection{Entities and their attributes}
+
+\textbf{Staff.} Along with basic details about each member of staff, this entity stores their roster, metrics and contact details as embedded documents. The only nullable attributes are \field{specialisation}, \field{shifts} and \field{average\_rating}. For example, general practitioners may not be specialised and staff such as cleaners will not have a medical speciality; new staff may not yet have any shifts or ratings.
+
+\textbf{Patients.} This entity uses several embedded documents to store the necessary details about a patient, as shown in Figure~\ref{fig:schema}. Within a patient's demographic data, \field{ethnicity} and \field{religion} are nullable for patients who prefer not to say. \field{conditions}, \field{allergies}, \field{health\_insurance} and \field{last\_visit\_date} are nullable for patients who do not have them.
+
+\textbf{Inventory.} This entity stores details about all items, including medicines, that a hospital may have on hand. We embedded \field{stock\_management} to avoid creating a separate entity for medicine stock. There are no nullable fields, since all should be available for any item. We added \field{reorder\_threshold} as it may be useful when setting up triggers for stock tracking in the future.
+
+\textbf{Appointments.} This entity contains details for all types of appointments and uses document embedding to collect related information. \field{room\_id} and certain timestamps are nullable, as they may not yet be decided or recorded. The \field{triage\_info} document is also nullable, as not all appointments are emergencies. The embedded \field{clinical\_outcome} document could have been a separate entity; embedding it takes advantage of NoSQL data structures. Within it, every field, including arrays, is nullable, since an appointment may not require them (for example, with no diagnosis there are no \field{diagnosis\_codes}). \field{lab\_results} is an array of documents, one per lab test performed during the appointment, and all fields within each document are required. The \field{LOINC} is a unique code for a type of test, making each test easily identifiable.
+
+\textbf{Prescriptions.} This entity holds all necessary details for every prescription, with \field{appointment\_id} optional for prescriptions not issued at an appointment. The array \field{prescription\_items} is a list of documents, each containing the non-nullable details of one item or medicine in the prescription.
+
+\subsection{Relationships between entities}
+
+All relationships have a parent and a child entity, linked through a parent directory key and a child foreign key. Although Hackolade lets you create relationships, it does not display all of their details, so they are described below.
+
+\textbf{Patients $\rightarrow$ Appointments.} Linked through \field{patient\_id}, relating a patient to all their past and booked appointments. Cardinality is 1 (mandatory) : N (optional), as a patient may have many appointments or none yet, and an appointment must belong to exactly one patient.
+
+\textbf{Staff $\rightarrow$ Appointments.} Linked through \field{staff\_id}, relating a member of staff (typically a doctor or specialist) to all appointments they have given. Cardinality is 1 (mandatory) : N (optional), as a member of staff may have many appointments or none if they are new; we assumed one main member of staff per appointment.
+
+\textbf{Patients $\rightarrow$ Prescriptions.} Linked through \field{patient\_id}, relating a patient to all their prescriptions. Cardinality is 1 (mandatory) : N (optional), as a patient may have many prescriptions or none yet, and each prescription must be linked to exactly one patient.
+
+\textbf{Staff $\rightarrow$ Prescriptions.} Each prescription must be approved by a doctor or specialist, so this relationship links \field{staff\_id} (parent key) to \field{doctor\_id} (child key). Cardinality is 1 (mandatory) : N (optional), as a doctor may have issued many prescriptions or none if they are new; we assumed each prescription is approved by exactly one doctor.
+
+\textbf{Inventory $\rightarrow$ Prescriptions (each prescription item).} This links each item document inside the \field{prescription\_items} array to the item's details in Inventory through \field{item\_id}. Inventory is the parent, since a prescription contains a list of items rather than a single item. Cardinality is 1 (mandatory) : N (optional): each prescribed item corresponds to one inventory item, and each inventory item may appear in many prescriptions or none.
+
+\textbf{Appointments $\rightarrow$ Prescriptions.} Linked through \field{appointment\_id}, joining an appointment to its prescription, if one was made. Cardinality is 1 (optional) : 1 (optional): a prescription belongs to exactly one appointment, or none if issued without one, and we assumed each appointment produces at most one prescription, since a prescription already contains a list of items.
+
+We initially planned to embed Prescriptions inside the Appointments \field{clinical\_outcome} document, but this made appointments very complicated and querying difficult because of the relationship between prescriptions and inventory, and because prescriptions can exist without appointments. This hybrid approach still takes advantage of embedded documents without making querying too complicated.
+
+\section{Data Acquisition and Preparation}
+
+At the proposal stage we planned to use public health records. This proved troublesome, since most health records are kept private for privacy and ethical reasons, so we planned to use synthetic data created by generative AI, knowing this would limit us to small amounts of data. Following feedback on our proposal, we adopted Synthea.
+
+Synthea was a good fit for our data loading stage: it could create the data we needed, in quantity, without any need to sign up or obtain access as real data would require. It has a well-documented GitHub repository and website. With some help from generative AI, we installed it and ran it from the command line. One problem was that it did not create CSV files by default; generative AI advised us to create a properties file in the same directory, which Synthea then read, and this worked. We explored Synthea's options, such as the number of patients, location, age range and choice of diseases, and decided to keep the defaults. This placed all patients in Massachusetts, which did not affect the integrity of the data and is realistic, since one hospital's patients will not come from different states. Keeping the defaults also meant ages, genders and diseases were randomised, reducing bias and making the data more representative. The data was generated with:
+
+\begin{center}
+\texttt{java -jar synthea-with-dependencies.jar -p 150}
+\end{center}
+
+We created records for 150 patients, which gave sufficient documents in each collection to run our queries while keeping the database light for testing and development. Overriding the default FHIR output to CSV gave us many CSV files; for example, patient data was in \field{patients.csv} and staff data in \field{providers.csv}. Many files did not match the exact format of our collections, because we designed our model independently rather than basing it on Synthea's output. We therefore used pandas to select the relevant columns from each CSV file, build a list of dictionaries, connect to MongoDB and upload each collection. Re-running the code initially produced duplicate data, so the upload code first deletes the existing data in each collection.
+
+We manually checked that column headers matched our collections, and double-checked by giving the schema code and relevant CSV files to Gemini. This found small errors, such as \field{start time} written instead of \field{start\_time}, which were quickly resolved. After uploading, we checked each collection was correctly populated, and again verified this with generative AI by exporting each collection from MongoDB as CSV; no errors were found.
+
+\subsection{Data creation with generative AI}
+
+Synthea provided the bulk of the data, but could not provide non-doctor staff or detailed doctors' notes. For these we wrote prompts based on our exported collections, so the model could see how the database was structured before generating data. We used generative AI to refine the prompts into strict, explicit phrasing, testing several versions. An example:
+
+\begin{quote}\small
+\textit{Role: You are an expert Medical Scribe and Physician Assistant with 20 years of experience in clinical documentation. Task: I will provide you with a set of raw appointment data (Patient Name, Diagnosis Code, and Lab Results). Your goal is to write a realistic, clinically accurate Doctor's Note for each appointment. Guidelines for Realism: Match the Diagnosis: If the diagnosis code is ``Hypertension'' (e.g., ICD-10 I10), the note must mention elevated blood pressure readings (e.g., 150/95) and relevant symptoms (headache, dizziness). Do not hallucinate symptoms that don't match the code. Incorporate Labs: If I provide lab results (e.g., ``Glucose: 140 mg/dL''), explicitly mention them in the ``Objective'' or ``Assessment'' part of the note. Professional Tone: Use standard medical abbreviations (Pt for Patient, c/o for complaints of, Dx for diagnosis, Rx for prescription). Format: Write the note as a single concise paragraph following the SOAP structure (Subjective, Objective, Assessment, Plan). Input Data Format: AppointmentID | PatientName | DiagnosisCode | LabResult\_Test | LabResult\_Value. Output Format: Please provide the output strictly as a CSV code block with two columns: appointment\_id, clinical\_outcome.doctors\_notes}
+\end{quote}
+
+Gemini wrote these notes individually, and although they were detailed and realistic, we did not take this route because of the limited volume: it could not produce more than 20 notes per response. When asked for enough notes to cover 20\% of appointments, it instead proposed combining randomised names, diseases, IDs and medical phrases into templated notes. Our research suggested this would be unrealistic, since doctors typically take bullet-point notes from scratch during appointments and only later transfer them into templates. We settled for Synthea's basic notes (e.g.\ ``Standard consult.''), which is acceptable since none of our queries depend on doctors' notes and many appointments would not need them.
+
+We used the same prompt style to create the non-doctor staff data, including departments and roles. This was generated in batches of 50, and we settled on 250 rows, giving enough data to run queries. Uploading this data required schema changes, discussed in Section~\ref{sec:creation}.
+
+\section{Database Creation and Insertion}
+\label{sec:creation}
+
+To convert the Hackolade schema into a MongoDB database, we used PyMongo to create collections with \field{\$jsonSchema} validators taken from the exported Hackolade JSON file. Since that JSON was not in the format PyMongo requires, we used generative AI to rewrite it in the correct format. We indexed the primary key of every collection, since these are unique identifiers, and added further indexes where we expected them to speed up our use-case queries.
+
+When uploading the prepared documents, we encountered conflicts between the allowed values in our schema and the values Synthea produced. For example, we had restricted appointment \field{type} to ``Emergency'' and ``General'', whereas Synthea also produced types such as ``Hospice'' and ``Outpatient''. We extended the schema to accept these values rather than allowing any string, to keep the data consistent and relevant. Our generated prescription IDs also caused duplicate-key collisions; we fixed this by generating IDs with \field{f"RX-\{str(uuid.uuid4())[:8]\}"}, which makes collisions extremely unlikely.
+
+Synthea's patient names contain numbers (e.g.\ \textit{Ardith914 Gottlieb798}). We considered cleaning these but chose not to, since they have no functional effect on the schema or queries, and they make clear to any user that the data is synthetic and can be shared without privacy concerns.
+
+The final schema closely follows our original model, with small changes such as additional accepted values.
+
+\section{Database Usage}
+
+\subsection{Use Case 1 -- Length of stay by triage level for emergency appointments}
+
+This use case explores patients' length of stay: the average time between a patient's arrival and their checkout. It focuses on emergency appointments, where reducing delays matters most.
+
+The pipeline matches emergency appointments that have arrival and checkout timestamps and a triage level, computes the difference between checkout and arrival, then averages this per triage level. The output lists each triage level with its average length of stay in minutes (Table~\ref{tab:uc1}).
+
+\begin{table}[H]
+  \centering
+  \begin{tabular}{cr}
+    \toprule
+    Triage level & Average length of stay (min) \\
+    \midrule
+    1 & 218.92 \\
+    2 & 184.73 \\
+    3 & 604.31 \\
+    4 & 1290.06 \\
+    5 & 582.68 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Average emergency length of stay by triage level.}
+  \label{tab:uc1}
+\end{table}
+
+As expected, the most severe triage levels have much shorter average stays than the less severe ones. The longest stay is at triage level 4, which could be due to an outlier or could suggest that patients at this level are given particularly low priority.
+
+\subsection{Use Case 2 -- Volume of appointments per member of staff}
+
+This use case assesses the volume of appointments assigned to each member of staff. The volumes are classified into bands, which could be used to identify staff who may be overwhelmed and to redistribute workload.
+
+The query matches appointments in the last 30 days, groups them by staff member and counts them, and uses a \field{\$lookup} join with the Staff collection to retrieve each member's name and department. Results are sorted by appointment count, and a pandas function then adds a column classifying each count as Low ($<100$), Standard (100--200) or High ($>200$) volume (Table~\ref{tab:uc2}).
+
+\begin{table}[H]
+  \centering
+  \footnotesize
+  \begin{tabular}{c l l l l l}
+    \toprule
+    Count & Staff ID & First name & Last name & Department & Workload \\
+    \midrule
+    1 & \texttt{15dc21c5-8f4c-3b22-9886-38a1d5dbb7d6} & Alysha630 & Koch169 & General Practice & Low \\
+    1 & \texttt{2d287100-7d2c-3a0a-9d83-66fbaad83cd4} & Eleni953 & Franecki195 & General Practice & Low \\
+    1 & \texttt{87100ad0-640d-3525-957f-628c451107de} & Azucena377 & Crona259 & General Practice & Low \\
+    1 & \texttt{8400e97e-ad16-31b2-9666-bc96de8fd8aa} & Rachell479 & Schroeder447 & General Practice & Low \\
+    1 & \texttt{157ad211-aed8-3faa-bf64-6acc985dbcc5} & Phillip440 & Kunze215 & General Practice & Low \\
+    1 & \texttt{63c32c08-78d7-32c7-9dc0-91799b67bf0f} & Ahmed109 & Feil794 & General Practice & Low \\
+    1 & \texttt{f90a3221-dc46-3c4a-b50c-5fe2ac51a6d5} & Emma804 & Larkin917 & General Practice & Low \\
+    1 & \texttt{3c12a19c-e6e6-39e3-bf97-f4b616673a53} & Julianne852 & Schaefer657 & General Practice & Low \\
+    1 & \texttt{1cbd9d14-75b2-3475-beac-e3640d952083} & Emory494 & Schuster709 & General Practice & Low \\
+    1 & \texttt{1a1b4d60-c235-375a-82a8-6e0d7cd24de3} & Araceli695 & Willms744 & General Practice & Low \\
+    1 & \texttt{6af37946-59c9-389c-91b3-88cca69fe075} & Antwan357 & Lindgren255 & General Practice & Low \\
+    \bottomrule
+  \end{tabular}
+  \caption{Appointments per staff member in the last 30 days, with workload classification.}
+  \label{tab:uc2}
+\end{table}
+
+Because of how the data was generated, each staff member had only one appointment in this window, so on these findings alone no member of staff is overworked and all have a low volume of appointments.
+
+\subsection{Use Case 3 -- Tracking lab results for chronic conditions}
+
+This use case lets doctors and specialists track the progression of a specific patient's lab results for any chosen test. It uses a single pipeline: \field{\$match} filters appointments to the chosen patient; \field{\$unwind} flattens the \field{lab\_results} array into one document per result; a second \field{\$match} keeps only the chosen test (by LOINC code); \field{\$project} returns the date, test name, value and unit; and \field{\$sort} orders the results by date. The results are then plotted with matplotlib as a simple time series. Since plotting every point can make the graph hard to read, the function accepts optional start and end dates.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/glucose.png}
+  \caption{Serum/plasma glucose (LOINC 2345-7) for one patient, 2019--2020.}
+  \label{fig:glucose}
+\end{figure}
+
+Figure~\ref{fig:glucose} shows an example restricted to 2019--2020. There are points where glucose levels spike and periods where they barely change, which could indicate to doctors when a patient is experiencing sudden changes in their health, and the possibility of a chronic disease.
+
+\subsection{Use Case 4 -- Chronic conditions}
+
+This use case identifies patients with chronic conditions and how many each has, to support prioritisation, and then counts how many patients have each chronic condition, to help target the most prevalent ones. It uses two queries.
+
+The first query matches patients with at least one condition where \field{is\_chronic} is true, unwinds the conditions array, keeps only the chronic conditions, groups by patient to count them, and sorts by count in descending order (Table~\ref{tab:uc4a}). The second query unwinds and filters conditions in the same way, but groups by condition to count the number of patients with each, again sorted in descending order (Table~\ref{tab:uc4b}).
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{l c l l}
+    \toprule
+    Patient ID & Chronic conditions & First name & Last name \\
+    \midrule
+    \texttt{5fbacb87-dae1-6d58-e944-483446b35d2d} & 6 & Margret280 & Purdy2 \\
+    \texttt{89fb0fc2-7fe0-0f0f-7161-372ce478586b} & 6 & Shawn523 & Torp761 \\
+    \texttt{7b59e8b8-0308-2fb3-83fb-9f9aeced9f41} & 5 & Otha286 & Pollich983 \\
+    \texttt{29391e08-fac4-cc40-2afe-923f0d2329af} & 5 & Spring819 & Bahringer146 \\
+    \texttt{5a6f59b2-204e-824f-70c5-60bf10108fc3} & 4 & Graig740 & Parker433 \\
+    \bottomrule
+  \end{tabular}
+  \caption{Top five patients by number of chronic conditions.}
+  \label{tab:uc4a}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabular}{c r l}
+    \toprule
+    Patients & Condition code & Condition name \\
+    \midrule
+    37 & 82423001 & Chronic pain (finding) \\
+    24 & 40055000 & Chronic sinusitis (disorder) \\
+    23 & 278860009 & Chronic low back pain (finding) \\
+    10 & 1121000119107 & Chronic neck pain (finding) \\
+    8 & 431856006 & Chronic kidney disease stage 2 (disorder) \\
+    \bottomrule
+  \end{tabular}
+  \caption{Top five chronic conditions by number of patients.}
+  \label{tab:uc4b}
+\end{table}
+
+These findings show which patients may need to be prioritised and which conditions are most common among patients with chronic diseases.
+
+\subsection{Use Case 5 -- Skilled nursing facility appointments}
+
+This use case looks at an opportunity to manage costs. Skilled nursing facilities (SNF) can be both a source of revenue and a source of increased cost for a hospital, so we count SNF appointments over the last year and across all time.
+
+The two queries are essentially the same over different time scales. Both match SNF appointments and group them by period: the first groups by month over the last year, sorted by month ascending (Table~\ref{tab:uc5a}); the second groups by year across all time, sorted by year ascending (Table~\ref{tab:uc5b}).
+
+\begin{table}[H]
+  \centering
+  \begin{minipage}[t]{0.4\textwidth}
+    \centering
+    \begin{tabular}{ccc}
+      \toprule
+      Year & Month & Appointments \\
+      \midrule
+      2025 & 8 & 1 \\
+      2025 & 12 & 1 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{SNF appointments per month, last 12 months.}
+    \label{tab:uc5a}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.5\textwidth}
+    \centering
+    \begin{tabular}{cc}
+      \toprule
+      Year & Appointments \\
+      \midrule
+      1981 & 1 \\
+      1986 & 1 \\
+      2004 & 1 \\
+      2006 & 1 \\
+      2016 & 1 \\
+      2017 & 3 \\
+      2018 & 2 \\
+      2019 & 1 \\
+      2020 & 2 \\
+      2021 & 3 \\
+      2022 & 3 \\
+      2024 & 1 \\
+      2025 & 2 \\
+      \bottomrule
+    \end{tabular}
+    \captionof{table}{SNF appointments per year, all time.}
+    \label{tab:uc5b}
+  \end{minipage}
+\end{table}
+
+The data shows that there are few SNF appointments per year, with only two in the last year. This could reflect a number of factors, such as better SNF provision elsewhere or few patients needing those facilities.
+
+\end{document}
