@@ -22,9 +22,7 @@ Schema validation (`$jsonSchema`) and indexes are created in `database_creation.
 
 ## Reproducing
 1. Create a free MongoDB Atlas cluster and copy its connection string.
-2. `cp .env.example .env` and paste your connection string in, then load it into your environment
-   (e.g. `export MONGODB_URI="..."` or use `python-dotenv`).
-3. `pip install pymongo pandas numpy matplotlib`
+2. Set an environment variable with your connection string: `export MONGODB_URI="mongodb+srv://..."` (on Windows: `set MONGODB_URI=...`).3. `pip install pymongo pandas numpy matplotlib`
 4. Generate data: download the Synthea jar, put `synthea.properties` next to it, then run
    `java -jar synthea-with-dependencies.jar -p 150` (CSV output lands in `output/csv/`).
 5. Run, in order: `database_creation.ipynb` → `database_data-uploading.ipynb` →
